@@ -5,8 +5,10 @@ const FormularioProducto = ({ onAgregar, onCancel }) => {
     const [precio, setPrecio] = useState('');
     const [imagen, setImagen] = useState(null);
     const [preview, setPreview] = useState('');
-    const [categoria, setCategoria] = useState('');
-    const [descripcion, setDescripcion] = useState('');
+    const [categoria, setCategoria] = useState('Rock Argentino');
+    const [disco, setDisco] = useState('');
+    const [formato, setFormato] = useState('Vinil');
+    const [stock, setStock] = useState('');
 
     const handleImageChange = (e) => {
         const file = e.target.files[0];
@@ -28,7 +30,7 @@ const FormularioProducto = ({ onAgregar, onCancel }) => {
         formData.append('nombre', nombre);
         formData.append('precio', precio);
         formData.append('categoria', categoria);
-        formData.append('descripcion', descripcion);
+        formData.append('disco', disco);
         if (imagen) {
             formData.append('imagen', imagen);
         }
@@ -38,9 +40,12 @@ const FormularioProducto = ({ onAgregar, onCancel }) => {
             id: Date.now(),
             nombre,
             precio: parseFloat(precio),
-            imagen: preview || '/imagenes/caja_herramientas.jpg',
+            imagen: preview || '/sin-imagen.svg',
             categoria,
-            descripcion
+            disco,
+            formato,
+            stock: parseInt(stock, 10),
+            cantidad: 1
         };
 
         onAgregar(nuevoProducto);
@@ -48,10 +53,10 @@ const FormularioProducto = ({ onAgregar, onCancel }) => {
 
     return (
         <form onSubmit={handleSubmit} className="product-form">
-            <h2>Agregar Nuevo Producto</h2>
+            <h2>Agregar disco</h2>
             
             <div className="form-group">
-                <label>Nombre del Producto</label>
+                <label>Artista</label>
                 <input
                     type="text"
                     value={nombre}
@@ -60,6 +65,36 @@ const FormularioProducto = ({ onAgregar, onCancel }) => {
                 />
             </div>
             
+            <div className="form-group">
+                <label>Disco</label>
+                <input
+                    type="text"
+                    value={disco}
+                    onChange={(e) => setDisco(e.target.value)}
+                    required
+                />
+            </div>
+
+            <div className="form-group">
+                <label>Formato</label>
+                <select value={formato} onChange={(e) => setFormato(e.target.value)}>
+                    <option value="Vinil">Vinilo</option>
+                    <option value="CD">CD</option>
+                    <option value="Cassette">Cassette</option>
+                </select>
+            </div>
+
+            <div className="form-group">
+                <label>Stock</label>
+                <input
+                    type="number"
+                    min="0"
+                    value={stock}
+                    onChange={(e) => setStock(e.target.value)}
+                    required
+                />
+            </div>
+
             <div className="form-group">
                 <label>Precio</label>
                 <input
@@ -92,15 +127,6 @@ const FormularioProducto = ({ onAgregar, onCancel }) => {
                     type="text"
                     value={categoria}
                     onChange={(e) => setCategoria(e.target.value)}
-                />
-            </div>
-            
-            <div className="form-group">
-                <label>Descripción</label>
-                <textarea
-                    value={descripcion}
-                    onChange={(e) => setDescripcion(e.target.value)}
-                    rows="4"
                 />
             </div>
             

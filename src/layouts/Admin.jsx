@@ -98,7 +98,8 @@ const Admin = () => {
                             />
                             <div className="product-info">
                                 <h3>{product.nombre}</h3>
-                                <p>${product.precio}</p>
+                                {product.disco && <p>{product.disco}</p>}
+                                <p>${product.precio} · Stock: {product.stock}</p>
                                 <div className="product-actions">
                                     <button
                                         className="edit-btn"

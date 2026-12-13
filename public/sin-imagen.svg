@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="Sin imagen">
+  <rect width="300" height="300" fill="#f2f2f2"/>
+  <circle cx="150" cy="140" r="80" fill="#222"/>
+  <circle cx="150" cy="140" r="26" fill="#bbb"/>
+  <circle cx="150" cy="140" r="5" fill="#222"/>
+  <text x="150" y="265" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#777">Sin imagen</text>
+</svg>

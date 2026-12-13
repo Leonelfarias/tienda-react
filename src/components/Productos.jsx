@@ -15,14 +15,13 @@ const Productos = ({producto}) => {
     return (
       <section className="product-card">
           <picture className='imgContainer'>
-              <img src={producto.imagen} alt="imagen" className="product-img" />
+              <img src={producto.imagen || '/sin-imagen.svg'} alt={`${producto.nombre} - ${producto.disco || ''}`} className="product-img" />
           </picture>
 
           <h3 className="product-name">{producto.nombre}</h3>
-          <p className="product-desc">{producto.descripcion}.</p>
-          <p className="product-marca">{producto.marca}</p>
-          <p className="product-desc">{producto.categoria}.</p>
-          <p className="product-price">${producto.precio}</p>
+          {producto.disco && <p className="product-desc">{producto.disco}</p>}
+          <p className="product-marca">{[producto.formato, producto.categoria].filter(Boolean).join(' · ')}</p>
+          <p className="product-price">${Number(producto.precio).toLocaleString('es-AR')}</p>
           <p className="product-stock">Stock: {producto.stock}</p>
           <div className='cantidadContainer'>
               <button className='qtyButton' onClick={decrease}>-</button>

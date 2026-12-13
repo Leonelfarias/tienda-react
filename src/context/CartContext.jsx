@@ -24,10 +24,8 @@ export const CartProvider = ({ children }) => {
         fetch('https://682e2f0e746f8ca4a47c2dbd.mockapi.io/product')
             .then(respuesta => respuesta.json())
             .then(datos => {
-                setTimeout(() => {
-                    setProductos(datos)
-                    setCargando(false)
-                }, 2000)
+                setProductos(datos)
+                setCargando(false)
             })
             .catch(error => {
                 console.log('Error', error)

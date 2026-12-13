@@ -7,7 +7,7 @@ const NotFound = () => {
       <div className="notfound-content">
         <h1 className="notfound-title">404</h1>
         <p className="notfound-subtitle">Ups... Producto no encontrado</p>
-        <p className="notfound-text">Parece que la herramienta no fue encontrada... paciencia</p>
+        <p className="notfound-text">Este disco no está en la batea. Probá volver al inicio.</p>
         <a href="/" className="notfound-button">Volver a la tienda</a>
       </div>
     </div>

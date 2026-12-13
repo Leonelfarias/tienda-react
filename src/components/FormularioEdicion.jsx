@@ -69,8 +69,13 @@ function FormularioEdicion({ productoSeleccionado, onActualizar }) {
             </div>
 
             <div className="form-group">
-                <label>Nombre:</label>
+                <label>Artista:</label>
                 <input type="text" name="nombre" value={producto.nombre || ''} onChange={handleChange} required />
+            </div>
+
+            <div className="form-group">
+                <label>Disco:</label>
+                <input type="text" name="disco" value={producto.disco || ''} onChange={handleChange} required />
             </div>
 
             <div className="form-group">

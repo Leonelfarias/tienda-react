@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import './styleEstatico.css';
 import Cart from '../Cart';
-import logoDBZ from '../../assets/logopage.png';
+import logo from '../../assets/logo.svg';
 import { useAuth } from '../../context/AuthContext';
 import { FaShoppingCart, FaSignInAlt, FaSignOutAlt } from 'react-icons/fa';
 
@@ -18,7 +18,7 @@ const Header = () => {
         <div className="container-fluid">
           {/* Logo */}
           <NavLink className="navbar-brand logo" to="/">
-            <img src={logoDBZ} alt="Dragon Ball Z Logo" style={{ height: '40px' }} />
+            <img src={logo} alt="Surco Discos" style={{ height: '40px' }} />
           </NavLink>
 
           <button

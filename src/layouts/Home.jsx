@@ -17,15 +17,15 @@ const Home = () => {
       <Header />
 
       <main className="home-main">
-        <h1>Bienvenidos a mi tienda</h1>
-        <h2>“Herramientas de calidad para profesionales y entusiastas”</h2>
+        <h1>Surco Discos</h1>
+        <h2>Vinilos de rock argentino, de los clásicos a lo nuevo</h2>
 
         <p>
-          En nuestra tienda vas a encontrar herramientas seleccionadas por su <strong>calidad y durabilidad</strong>. 
-          Equipate como un profesional, al mejor precio.
+          Spinetta, Charly García, Soda Stereo, Los Gatos y mucho más en <strong>vinilo</strong>.
+          Elegí tus discos, sumalos al carrito y armá tu colección.
         </p>
 
-        <h3>🔥 20 Ofertas destacadas</h3>
+        <h3>Ofertas destacadas</h3>
 
         {cargando ? (
           <p>Cargando productos...</p>

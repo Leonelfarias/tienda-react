@@ -5,10 +5,14 @@ import Footer from './estaticos/Footer';
 import { CartContext } from '../context/CartContext';
 
 const DetallesProductos = () => {
-  const { productos, handleAddToCart } = useContext(CartContext);
+  const { productos, cargando, handleAddToCart } = useContext(CartContext);
   const { id } = useParams();
 
   const product = productos.find(producto => producto.id == id);
+
+  if (cargando) {
+    return <p style={{ padding: '2rem', textAlign: 'center' }}>Cargando disco...</p>;
+  }
 
   if (!product) {
     return (
@@ -50,24 +54,21 @@ const DetallesProductos = () => {
           />
         )}
         <p style={{ fontSize: '1.1rem', marginBottom: '1rem', color: '#555' }}>
-          {product.descripcion}
+          {product.disco}
         </p>
         <p style={{ fontWeight: 'bold', fontSize: '1.3rem', color: '#007b55' }}>
-          Precio: ${product.precio}
+          Precio: ${Number(product.precio).toLocaleString('es-AR')}
         </p>
         <details style={{ marginBottom: '1.5rem' }}>
           <summary style={{ fontWeight: 'bold', color: '#333' }}>
             Detalles del producto
           </summary>
           <ul style={{ paddingLeft: '1.5rem', color: '#555' }}>
-            <li>Marca: {product.marca}</li>
+            <li>Artista: {product.nombre}</li>
+            <li>Disco: {product.disco}</li>
+            <li>Formato: {product.formato}</li>
             <li>Categoría: {product.categoria}</li>
-            <li>SKU: {product.id * 1250}</li>
-            <li>Fecha de lanzamiento: {new Date().toLocaleDateString('es-ES', {
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric'
-            })}</li>
+            <li>Código: {product.id}</li>
           </ul>
         </details>
         <p style={{ fontSize: '1rem', color: '#888', marginBottom: '1.5rem' }}>

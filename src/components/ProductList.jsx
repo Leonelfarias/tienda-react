@@ -35,7 +35,7 @@ const ProductList = ({ productos, agregarCarrito }) => {
     <>
       <input
         type="text"
-        placeholder="Buscar producto..."
+        placeholder="Buscar artista..."
         value={searchTerm}
         onChange={handleSearchChange}
         style={{ margin: '10px auto 20px', padding: '8px', width: '300px', display: 'block' }}
