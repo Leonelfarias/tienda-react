@@ -40,8 +40,8 @@ public/data/    Usuarios de prueba para el inicio de sesión
 Necesitás [Node.js](https://nodejs.org/) 18 o superior.
 
 ```bash
-git clone https://github.com/Leonelfarias/my-project
-cd my-project
+git clone https://github.com/Leonelfarias/tienda-react
+cd tienda-react
 npm install
 npm run dev
 ```
