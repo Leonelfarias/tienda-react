@@ -2,7 +2,6 @@ import React, { useState, useContext } from "react";
 import FormularioProducto from "../components/FormularioProducto";
 import FormularioEdicion from "../components/FormularioEdicion";
 import { AdminContext } from "../context/AdminContext";
-import { useAuth } from '../context/AuthContext';
 import Header from '../../src/components/estaticos/Header';
 import './style/styleAdmin.css';
 

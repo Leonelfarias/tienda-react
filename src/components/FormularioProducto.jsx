@@ -38,7 +38,7 @@ const FormularioProducto = ({ onAgregar, onCancel }) => {
             id: Date.now(),
             nombre,
             precio: parseFloat(precio),
-            imagen: preview || 'https://via.placeholder.com/300x200?text=Sin+imagen',
+            imagen: preview || '/imagenes/caja_herramientas.jpg',
             categoria,
             descripcion
         };

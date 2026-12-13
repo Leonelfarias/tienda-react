@@ -11,7 +11,7 @@ export const AdminProvider = ({ children }) => {
     const [open, setOpen] = useState(false);
     const [seleccionado, setSeleccionado] = useState(null);
     const [openEditor, setOpenEditor] = useState(false);
-    const [error, setError] = useState(false);
+    const [, setError] = useState(false);
 
     useEffect(() => {
         fetch(apiUrl)
@@ -81,7 +81,7 @@ export const AdminProvider = ({ children }) => {
 
             if (!respuesta.ok) throw new Error('Error al actualizar el producto');
 
-            const data = await respuesta.json();
+            await respuesta.json();
             toast.success('Producto actualizado correctamente');
             setOpenEditor(false);
             setSeleccionado(null);

@@ -32,7 +32,7 @@ export const AuthProvider = ({ children }) => {
     }
 
     try {
-      const res = await fetch('data/users.json');
+      const res = await fetch('/data/users.json');
       const users = await res.json();
 
       const foundUser = users.find(
